@@ -57,22 +57,22 @@ argument-hint: [リポジトリURL]
 !  echo "✅ AIDD-Knowledge環境を確認しました"
 !fi
 
-# Phase 3: リポジトリクローン（~/Projects/固定）
+# Phase 3: リポジトリクローン（プロジェクトのフォルダ固定）
 
-## ~/Projects/ディレクトリの確認
+## プロジェクトのフォルダの確認
 
-### ~/Projects/存在確認
-!if [ ! -d ~/Projects ]; then
-!  echo "❌ ~/Projectsが見つかりません"
+### プロジェクトのフォルダの存在確認
+!if [ ! -d "${PROJECTS_DIR:-$HOME/Projects}" ]; then
+!  echo "❌ プロジェクトのフォルダ(\$PROJECTS_DIR)が見つかりません"
 !  echo ""
 !  echo "📋 以下のコマンドで作業用ディレクトリを作成してください:"
-!  echo "  mkdir -p ~/Projects"
+!  echo "  mkdir -p \"\$PROJECTS_DIR\""
 !  echo ""
-!  echo "💡 ~/Projects/はプロジェクト管理用のディレクトリです"
+!  echo "💡 プロジェクトのフォルダ(\$PROJECTS_DIR)はプロジェクト管理用のディレクトリです"
 !  echo ""
 !  exit 1
 !else
-!  echo "✅ ~/Projectsディレクトリを確認しました"
+!  echo "✅ プロジェクトのフォルダ(\$PROJECTS_DIR)を確認しました"
 !fi
 
 ## クローン実行
@@ -83,15 +83,15 @@ argument-hint: [リポジトリURL]
 !echo "リポジトリURL: $REPO_URL"
 !echo "リポジトリ名: $REPO_NAME"
 
-### ~/Projects/へgit clone実行
-!cd ~/Projects
+### プロジェクトのフォルダへ git clone 実行
+!cd "${PROJECTS_DIR:-$HOME/Projects}"
 !if [ -d "$REPO_NAME" ]; then
-!  echo "⚠️ ~/Projects/$REPO_NAME は既に存在します"
+!  echo "⚠️ ${PROJECTS_DIR:-$HOME/Projects}/$REPO_NAME は既に存在します"
 !  cd "$REPO_NAME"
 !else
 !  git clone "$REPO_URL"
 !  cd "$REPO_NAME"
-!  echo "✅ ~/Projects/$REPO_NAME にクローンしました"
+!  echo "✅ ${PROJECTS_DIR:-$HOME/Projects}/$REPO_NAME にクローンしました"
 !fi
 
 ## ブランチ確認
@@ -204,7 +204,7 @@ argument-hint: [リポジトリURL]
 !echo ""
 !echo "🎉 セットアップが完了しました"
 !echo ""
-!echo "📂 プロジェクトクローン先: ~/Projects/$REPO_NAME"
+!echo "📂 プロジェクトクローン先: ${PROJECTS_DIR:-$HOME/Projects}/$REPO_NAME"
 
 ### ナレッジフォルダ保存先表示
 !echo "📚 ナレッジフォルダ: ~/AIDD-Knowledge/projects/$REPO_NAME"
